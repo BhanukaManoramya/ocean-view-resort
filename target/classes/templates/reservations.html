@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Reservation Details</title>
+    <style>
+        table { width:100%; border-collapse: collapse; }
+        table, th, td { border:1px solid black; }
+        th, td { padding:8px; text-align:center; }
+    </style>
+</head>
+<body>
+
+<h2>Reservation Details</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Reservation No</th>
+        <th>Guest Name</th>
+        <th>Room Type</th>
+        <th>Check In</th>
+        <th>Check Out</th>
+        <th>Total (LKR)</th>
+        <th>Bill</th>
+    </tr>
+
+    <tr th:each="res : ${reservations}">
+        <td th:text="${res.id}"></td>
+        <td th:text="${res.reservationNumber}"></td>
+        <td th:text="${res.guestName}"></td>
+        <td th:text="${res.roomType}"></td>
+        <td th:text="${res.checkInDate}"></td>
+        <td th:text="${res.checkOutDate}"></td>
+        <td th:text="${res.totalAmount}"></td>
+        <td>
+            <a th:href="@{'/bill/' + ${res.reservationNumber}}">
+                View Bill
+            </a>
+        </td>
+    </tr>
+
+</table>
+
+<br>
+<a class="btn" href="/"><< Back to Home</a>
+
+
+</body>
+<style>
+h2 { text-align: center;color: #fff;text-shadow: 1px 1px 2px #000; }
+.row { Margin-top: 5%; }
+.col-md-6 {
+	padding: 20px 20px 30px;
+	background: #000000b5;
+	border-radius: 5px;
+	color: #fff;
+ }
+.btn { 
+	  width: 150px;
+	  text-align: center;
+	  display: block;
+	  background: #000;
+	  border-radius: 5px;
+	  font-size: 15px;
+	  line-height: 2.2;
+	  color: #fff;
+	  text-decoration: none;
+	  border: 1px solid #000;
+	  margin: auto;
+}
+.btn:hover { 
+	border: 1px solid #fff;
+	color: #fff;
+}
+table { background: #fff !important; }
+form {text-align: center; }
+input { border-radius: 5px; }
+body {
+    background: url('/images/oceanviewresort-bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+</style>
+</html>
